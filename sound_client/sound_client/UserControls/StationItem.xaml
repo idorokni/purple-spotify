@@ -1,0 +1,195 @@
+﻿<UserControl
+    x:Class="sound_client.UserControls.StationItem"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:sound_client.UserControls"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    d:DesignHeight="100"
+    d:DesignWidth="800"
+    mc:Ignorable="d">
+
+    <UserControl.Resources>
+
+        <!--  Easing  -->
+        <QuadraticEase x:Key="EaseOut" EasingMode="EaseOut" />
+        <BounceEase
+            x:Key="BounceEase"
+            Bounces="3"
+            Bounciness="2"
+            EasingMode="EaseOut" />
+
+        <!--  Nebula Card Button Style  -->
+        <Style x:Key="NebulaStationButton" TargetType="Button">
+
+            <Setter Property="Background" Value="#14122E" />
+            <Setter Property="BorderBrush" Value="#2D2A4A" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+            <Setter Property="RenderTransformOrigin" Value="0.5,0.5" />
+
+            <Setter Property="RenderTransform">
+                <Setter.Value>
+                    <TransformGroup>
+                        <ScaleTransform ScaleX="1" ScaleY="1" />
+                        <TranslateTransform X="0" Y="0" />
+                    </TransformGroup>
+                </Setter.Value>
+            </Setter>
+
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border
+                            x:Name="Card"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="16">
+
+                            <ContentPresenter
+                                Margin="15"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Center" />
+                        </Border>
+
+                        <ControlTemplate.Triggers>
+
+                            <!--  Hover  -->
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Card" Property="Background" Value="#1E1B3F" />
+                                <Setter TargetName="Card" Property="BorderBrush" Value="#8B5CF6" />
+
+                                <Setter TargetName="Card" Property="Effect">
+                                    <Setter.Value>
+                                        <DropShadowEffect
+                                            BlurRadius="20"
+                                            Opacity="0.5"
+                                            ShadowDepth="0"
+                                            Color="#8B5CF6" />
+                                    </Setter.Value>
+                                </Setter>
+
+                                <Trigger.EnterActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation
+                                                EasingFunction="{StaticResource EaseOut}"
+                                                Storyboard.TargetProperty="RenderTransform.Children[1].X"
+                                                To="6"
+                                                Duration="0:0:0.2" />
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.EnterActions>
+
+                                <Trigger.ExitActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation
+                                                EasingFunction="{StaticResource EaseOut}"
+                                                Storyboard.TargetProperty="RenderTransform.Children[1].X"
+                                                To="0"
+                                                Duration="0:0:0.2" />
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.ExitActions>
+                            </Trigger>
+
+                            <!--  Press  -->
+                            <Trigger Property="IsPressed" Value="True">
+                                <Trigger.EnterActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation
+                                                Storyboard.TargetProperty="RenderTransform.Children[0].ScaleX"
+                                                To="0.97"
+                                                Duration="0:0:0.1" />
+                                            <DoubleAnimation
+                                                Storyboard.TargetProperty="RenderTransform.Children[0].ScaleY"
+                                                To="0.97"
+                                                Duration="0:0:0.1" />
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.EnterActions>
+
+                                <Trigger.ExitActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation
+                                                Storyboard.TargetProperty="RenderTransform.Children[0].ScaleX"
+                                                To="1"
+                                                Duration="0:0:0.15" />
+                                            <DoubleAnimation
+                                                Storyboard.TargetProperty="RenderTransform.Children[0].ScaleY"
+                                                To="1"
+                                                Duration="0:0:0.15" />
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.ExitActions>
+                            </Trigger>
+
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+
+        </Style>
+    </UserControl.Resources>
+    <Viewbox>
+        <Button
+            Margin="10"
+            Command="{Binding SelectStationCommand}"
+            CommandParameter="{Binding}"
+            Style="{StaticResource NebulaStationButton}">
+
+            <StackPanel Width="800" Orientation="Horizontal">
+
+                <!--  Icon  -->
+                <Border
+                    Width="50"
+                    Height="50"
+                    VerticalAlignment="Center"
+                    Background="#1E1B3F"
+                    CornerRadius="12">
+
+                    <Viewbox>
+                        <Canvas Width="24" Height="24">
+
+                            <Rectangle
+                                Canvas.Left="3"
+                                Canvas.Top="3"
+                                Width="18"
+                                Height="18"
+                                Fill="Transparent"
+                                RadiusX="3"
+                                RadiusY="3"
+                                Stroke="#A78BFA"
+                                StrokeThickness="1.5" />
+
+                            <Path
+                                Data="M11,4 L11,11 L14,8 L17,11 L17,4"
+                                Fill="Transparent"
+                                Stroke="#A78BFA"
+                                StrokeEndLineCap="Round"
+                                StrokeLineJoin="Round"
+                                StrokeStartLineCap="Round"
+                                StrokeThickness="1.5" />
+                        </Canvas>
+                    </Viewbox>
+                </Border>
+
+                <!--  Station Name  -->
+                <TextBlock
+                    Margin="20,0,0,0"
+                    VerticalAlignment="Center"
+                    FontSize="22"
+                    FontWeight="SemiBold"
+                    Foreground="#F3F4F6"
+                    Text="{Binding StationName}" />
+
+            </StackPanel>
+        </Button>
+    </Viewbox>
+</UserControl>

@@ -1,0 +1,140 @@
+﻿<UserControl
+    x:Class="sound_client.MVVM.View.MediaPlayerView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:sound_client.MVVM.View"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:viewmodel="clr-namespace:sound_client.MVVM.ViewModel"
+    d:DataContext="{d:DesignInstance Type=viewmodel:MediaPlayerViewModel}"
+    d:DesignHeight="450"
+    d:DesignWidth="800"
+    mc:Ignorable="d">
+
+    <Border Background="#0B0A1A" CornerRadius="0 0 15 15">
+
+        <Grid>
+
+            <Grid.RowDefinitions>
+                <RowDefinition Height="60" />
+                <RowDefinition />
+            </Grid.RowDefinitions>
+
+            <Grid Grid.Row="0" Margin="0,10,0,0">
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="200" />
+                    <ColumnDefinition />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Orientation="Horizontal">
+
+                    <Viewbox
+                        Width="40"
+                        Height="40"
+                        Margin="10,0,0,0">
+                        <Canvas Width="64" Height="64">
+                            <Path
+                                Data="M32 0C14.3 0 0 14.337 0 32c0 17.7 14.337 32 32 32 17.7 0 32-14.337 32-32S49.663 0 32 0zm14.68 46.184c-.573.956-1.797 1.223-2.753.65-7.532-4.588-16.975-5.62-28.14-3.097-1.07.23-2.14-.42-2.37-1.49s.42-2.14 1.49-2.37c12.196-2.79 22.67-1.606 31.082 3.556a2 2 0 0 1 .688 2.753zm3.9-8.717c-.726 1.185-2.256 1.53-3.44.84-8.602-5.276-21.716-6.805-31.885-3.747-1.338.382-2.714-.344-3.097-1.644-.382-1.338.344-2.714 1.682-3.097 11.622-3.517 26.074-1.835 35.976 4.244 1.147.688 1.49 2.217.765 3.403zm.344-9.1c-10.323-6.117-27.336-6.69-37.2-3.708-1.568.497-3.25-.42-3.747-1.988s.42-3.25 1.988-3.747c11.317-3.44 30.127-2.753 41.98 4.282 1.415.84 1.873 2.676 1.032 4.09-.765 1.453-2.638 1.912-4.053 1.07z"
+                                Stroke="#A78BFA"
+                                StrokeLineJoin="Round"
+                                StrokeThickness="3" />
+                        </Canvas>
+                    </Viewbox>
+
+                    <TextBlock
+                        Margin="10"
+                        VerticalAlignment="Center"
+                        FontSize="20"
+                        FontWeight="SemiBold"
+                        Foreground="#F3F4F6"
+                        Text="Purplesound" />
+                </StackPanel>
+
+                <Border
+                    Grid.Column="1"
+                    Height="30"
+                    Margin="10"
+                    HorizontalAlignment="Stretch"
+                    Background="#14122E"
+                    BorderBrush="#2D2A4A"
+                    BorderThickness="1"
+                    CornerRadius="8">
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="30" />
+                            <ColumnDefinition />
+                        </Grid.ColumnDefinitions>
+
+                        <Viewbox
+                            Grid.Column="0"
+                            Width="20"
+                            Height="20"
+                            VerticalAlignment="Center">
+                            <Canvas Width="24" Height="24">
+                                <Ellipse
+                                    Canvas.Left="3"
+                                    Canvas.Top="3"
+                                    Width="16"
+                                    Height="16"
+                                    Fill="Transparent"
+                                    Stroke="#8A84B8"
+                                    StrokeThickness="2" />
+
+                                <Line
+                                    Stroke="#8A84B8"
+                                    StrokeEndLineCap="Round"
+                                    StrokeStartLineCap="Round"
+                                    StrokeThickness="2"
+                                    X1="16.66"
+                                    X2="21"
+                                    Y1="16.66"
+                                    Y2="21" />
+                            </Canvas>
+                        </Viewbox>
+                        <TextBlock
+                            x:Name="textSearch"
+                            Grid.Column="1"
+                            VerticalAlignment="Center"
+                            FontWeight="Light"
+                            Foreground="#6B7280"
+                            MouseDown="textSearch_MouseDown"
+                            Text="Search Songs" />
+
+                        <TextBox
+                            x:Name="txtSearch"
+                            Grid.Column="1"
+                            Margin="0,0,10,0"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Center"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            CaretBrush="#8B5CF6"
+                            Foreground="#F3F4F6"
+                            LostFocus="txtSearch_LostFocus"
+                            Text="{Binding SearchQuery, UpdateSourceTrigger=PropertyChanged}">
+
+                            <TextBox.InputBindings>
+                                <KeyBinding Key="Return" Command="{Binding SerchSongs}" />
+                            </TextBox.InputBindings>
+
+                        </TextBox>
+
+                    </Grid>
+                </Border>
+
+            </Grid>
+
+            <Grid
+                Grid.Row="1"
+                Margin="10"
+                Background="#0B0A1A">
+
+                <ContentControl Content="{Binding CurrentView}" />
+
+            </Grid>
+
+        </Grid>
+    </Border>
+</UserControl>
